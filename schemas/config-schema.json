@@ -1,182 +1,255 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Rxiv-Maker Configuration Schema",
-  "description": "Schema for 00_CONFIG.yml file in rxiv-maker projects",
+  "description": "Schema for the 00_CONFIG.yml file of rxiv-maker 1.26.1 and later",
   "type": "object",
-  "required": ["title", "authors"],
+  "required": [
+    "title",
+    "authors"
+  ],
   "properties": {
     "title": {
-      "type": "string",
-      "description": "The title of the manuscript"
-    },
-    "short_title": {
-      "type": "string",
-      "description": "Short title for headers"
+      "description": "Title of the manuscript, or a block with long, short and lead_author",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "long": {
+              "type": "string",
+              "description": "Full title"
+            },
+            "short": {
+              "type": "string",
+              "description": "Short title for the page footer"
+            },
+            "lead_author": {
+              "type": "string",
+              "description": "Name in the page footer and in the file name of the PDF"
+            }
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      ]
     },
     "authors": {
       "type": "array",
       "description": "List of authors",
       "items": {
         "type": "object",
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "properties": {
           "name": {
             "type": "string",
-            "description": "Author's full name"
+            "description": "Full name"
           },
-          "affiliation": {
-            "type": "string",
-            "description": "Author's affiliation"
+          "affiliations": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "description": "Short names of the affiliations, or their full text"
           },
           "email": {
             "type": "string",
-            "format": "email",
-            "description": "Author's email address"
+            "description": "Email address, printed for corresponding authors"
           },
-          "corresponding": {
-            "type": "boolean",
-            "description": "Whether this author is corresponding"
+          "email64": {
+            "type": "string",
+            "description": "Email address encoded in base64"
           },
           "orcid": {
             "type": "string",
             "pattern": "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[0-9X]$",
             "description": "ORCID identifier"
+          },
+          "corresponding_author": {
+            "type": "boolean",
+            "description": "Marks a corresponding author"
+          },
+          "co_first_author": {
+            "type": "boolean",
+            "description": "Marks authors who contributed equally"
+          },
+          "line_break_before": {
+            "type": "boolean",
+            "description": "Starts a new line of the author list before this author"
+          },
+          "x": {
+            "type": "string"
+          },
+          "twitter": {
+            "type": "string"
+          },
+          "bluesky": {
+            "type": "string"
+          },
+          "linkedin": {
+            "type": "string"
           }
         }
       }
     },
     "affiliations": {
       "type": "array",
-      "description": "List of institutional affiliations",
+      "description": "Affiliations that the authors refer to",
       "items": {
         "type": "object",
-        "required": ["name"],
         "properties": {
-          "name": {
-            "type": "string",
-            "description": "Institution name"
+          "shortname": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "description": "Name that the authors refer to"
           },
-          "address": {
+          "full_name": {
             "type": "string",
-            "description": "Institution address"
+            "description": "Name as printed"
           },
-          "department": {
+          "location": {
             "type": "string",
-            "description": "Department or division"
+            "description": "City and country"
           }
         }
       }
     },
     "abstract": {
       "type": "string",
-      "description": "Abstract text"
+      "description": "Abstract; by default the Abstract section of 01_MAIN.md"
     },
     "keywords": {
       "type": "array",
-      "description": "List of keywords",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "Keywords"
     },
     "date": {
       "type": "string",
-      "format": "date",
-      "description": "Publication date"
+      "description": "Date printed in the PDF; the year starts the file name"
     },
-    "journal": {
+    "license": {
       "type": "string",
-      "description": "Target journal name"
+      "description": "Licence printed in the PDF, such as CC BY 4.0"
     },
-    "acknowledgments": {
+    "status": {
       "type": "string",
-      "description": "Acknowledgments text"
+      "description": "\"draft\" adds a draft watermark"
     },
-    "funding": {
-      "type": "string",
-      "description": "Funding information"
-    },
-    "conflicts": {
-      "type": "string",
-      "description": "Conflict of interest statement"
-    },
-    "ethics": {
-      "type": "string",
-      "description": "Ethics statement"
-    },
-    "data_availability": {
-      "type": "string",
-      "description": "Data availability statement"
-    },
-    "code_availability": {
-      "type": "string",
-      "description": "Code availability statement"
+    "use_line_numbers": {
+      "type": "boolean",
+      "default": false,
+      "description": "Adds line numbers to the margins"
     },
     "bibliography": {
+      "type": [
+        "string",
+        "object"
+      ],
+      "default": "03_REFERENCES.bib",
+      "description": "Bibliography file"
+    },
+    "citation_style": {
+      "type": "string",
+      "enum": [
+        "numbered",
+        "author-date"
+      ],
+      "default": "numbered",
+      "description": "[1] or (Smith, 2023)"
+    },
+    "bibliography_author_format": {
+      "type": "string",
+      "enum": [
+        "lastname_initials",
+        "lastname_firstname",
+        "firstname_lastname"
+      ],
+      "default": "lastname_firstname",
+      "description": "Author names in the bibliography"
+    },
+    "methods_placement": {
+      "enum": [
+        "after_intro",
+        "after_results",
+        "after_discussion",
+        "after_bibliography",
+        1,
+        2,
+        3,
+        4
+      ],
+      "default": "after_bibliography",
+      "description": "Place of the Methods section"
+    },
+    "supplement_layout": {
+      "type": "string",
+      "enum": [
+        "flow",
+        "one_per_page"
+      ],
+      "default": "flow",
+      "description": "one_per_page gives each supplementary figure and table its own page and adds a contents list"
+    },
+    "acknowledge_rxiv_maker": {
+      "type": "boolean",
+      "default": true,
+      "description": "Says that the manuscript was prepared with rxiv-maker"
+    },
+    "enable_doi_validation": {
+      "type": "boolean",
+      "default": true,
+      "description": "Checks DOIs against CrossRef and DataCite"
+    },
+    "enable_inline_doi_resolution": {
+      "type": "boolean",
+      "default": false,
+      "description": "Turns DOIs in the text into citations; changes the Markdown files"
+    },
+    "figures": {
       "type": "object",
-      "description": "Bibliography settings",
+      "description": "Figure settings",
       "properties": {
-        "style": {
-          "type": "string",
-          "description": "Citation style",
-          "enum": ["numeric", "author-year", "alpha"]
-        },
-        "file": {
-          "type": "string",
-          "description": "Path to bibliography file",
-          "default": "03_REFERENCES.bib"
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Python packages that the figure scripts import"
         }
       }
     },
-    "format": {
+    "docx": {
       "type": "object",
-      "description": "Output format settings",
+      "description": "Word export",
       "properties": {
-        "paper_size": {
-          "type": "string",
-          "enum": ["a4", "letter", "a3"],
-          "default": "a4"
+        "hide_si": {
+          "type": "boolean"
         },
-        "margin": {
-          "type": "string",
-          "pattern": "^\\d+(\\.\\d+)?(in|cm|mm|pt)$",
-          "description": "Page margins"
+        "figures_at_end": {
+          "type": "boolean"
         },
-        "line_spacing": {
-          "type": "number",
-          "minimum": 1,
-          "maximum": 3,
-          "description": "Line spacing multiplier"
+        "hide_highlighting": {
+          "type": "boolean"
         },
-        "font_size": {
-          "type": "string",
-          "enum": ["10pt", "11pt", "12pt"],
-          "default": "11pt"
+        "hide_comments": {
+          "type": "boolean"
         },
-        "columns": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 3,
-          "default": 1
-        }
-      }
-    },
-    "preprint": {
-      "type": "object",
-      "description": "Preprint server settings",
-      "properties": {
-        "server": {
-          "type": "string",
-          "enum": ["arxiv", "biorxiv", "medrxiv", "chemrxiv"],
-          "description": "Target preprint server"
-        },
-        "subject": {
-          "type": "string",
-          "description": "Subject classification"
-        },
-        "license": {
-          "type": "string",
-          "enum": ["CC0", "CC BY", "CC BY-SA", "CC BY-NC", "CC BY-NC-SA"],
-          "description": "License type"
+        "tables_as_images": {
+          "type": "boolean"
         }
       }
     }

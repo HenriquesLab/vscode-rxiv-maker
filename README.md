@@ -32,7 +32,7 @@ The platform bridges the gap between **easy writing** (Markdown) and **beautiful
 - **📝 Blindtext Support**: Intelligent support for LaTeX blindtext placeholder commands
 - **💡 Citation Completion**: IntelliSense for bibliography entries from `03_REFERENCES.bib`
 - **🔗 Cross-reference Completion**: Autocompletion for `@fig:`, `@table:`, `@eq:`, `@snote:`, `@svideo:` references
-- **✅ YAML Validation**: Schema validation for `00_CONFIG.yml` configuration files
+- **✅ YAML Validation**: Completion and checks for `00_CONFIG.yml`, with the [YAML extension](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml) installed
 - **⚡ Smart Commands**: Insert Python blocks, blindtext, citations, and references with intelligent templates
 - **🏗️ Integrated Workflow**: Direct access to rxiv-maker build, validate, and clean commands
 - **🔄 Smart Update Management**: Auto-detects rxiv-maker installation method (Homebrew, pipx, uv, pip) and shows appropriate upgrade commands

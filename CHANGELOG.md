@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/), and this 
 
 ## [Unreleased]
 
+## [0.3.19] - 2027-01-01
+
+### Fixed
+- The schema for `00_CONFIG.yml` lists the settings that rxiv-maker 1.26.1 reads, such as `affiliations`, `corresponding_author`, `use_line_numbers` and `supplement_layout`. It used to list many that had no effect.
+- The schema is registered for YAML files. It was registered for JSON files, so `00_CONFIG.yml` got no completion and no checks. This needs the YAML extension by Red Hat.
+
+### Security
+- Updated development dependencies with known vulnerabilities. The extension itself ships none of them.
+
 ## [0.3.18] - 2026-06-01
 
 ### Added
