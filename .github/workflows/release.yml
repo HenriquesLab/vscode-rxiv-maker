@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write  # Required for creating releases
+      id-token: write  # Required for trusted publishing to the marketplace
       actions: read
     
     steps:
@@ -139,17 +140,8 @@ jobs:
           echo "release_url=$RELEASE_URL" >> $GITHUB_OUTPUT
 
       - name: Publish to VS Code Marketplace
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: |
-          if [ -z "$VSCE_PAT" ]; then
-            echo "⚠️  VSCE_PAT secret not found. Skipping marketplace publication."
-            echo "To enable automatic marketplace publishing, add your Personal Access Token as VSCE_PAT secret."
-          else
-            echo "📦 Publishing to VS Code Marketplace..."
-            npx vsce publish --pat $VSCE_PAT
-            echo "✅ Successfully published to marketplace!"
-          fi
+        # No token: the marketplace trusts this workflow file (publisher page, Trusted Publishing)
+        run: npx vsce publish --oidc
 
       - name: Publish to Open VSX Registry
         env:
